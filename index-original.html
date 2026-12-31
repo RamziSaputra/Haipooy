@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Apology, My Everything 🌹</title>
+  <meta name="description" content="A Apology renade in bloom — a romantic celebration made with endless love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ===== CSS RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #1c0d16;
+      color: #f5e6eb;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1c0d16;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 183, 197, 0.3);
+      border-radius: 10px;
+    }
+
+    /* ===== FONT CLASSES ===== */
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-sans {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ===== PETALS & SPARKLES BACKGROUND ===== */
+    #petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -60px;
+      opacity: 0;
+      animation: petalFall linear infinite;
+      pointer-events: none;
+      filter: blur(0.3px);
+    }
+
+    @keyframes petalFall {
+      0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+
+      10% {
+        opacity: 0.8;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(120px) rotate(720deg) scale(0.5);
+        top: 110vh;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      top: -20px;
+      width: 4px;
+      height: 4px;
+      background: #ffd700;
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkleFall linear infinite;
+      pointer-events: none;
+      box-shadow: 0 0 6px 2px rgba(255, 215, 0, 0.4);
+    }
+
+    @keyframes sparkleFall {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+      }
+
+      20% {
+        opacity: 1;
+        transform: translateY(15vh) scale(1);
+      }
+
+      80% {
+        opacity: 0.7;
+        transform: translateY(85vh) scale(0.8);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(110vh) scale(0.3);
+      }
+    }
+
+    /* ===== CONFETTI BURST ===== */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1000;
+      animation: confettiBurst 1.8s ease-out forwards;
+    }
+
+    @keyframes confettiBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--confetti-x), var(--confetti-y)) rotate(720deg) scale(0);
+      }
+    }
+
+    /* ===== INTRO / GIFT BOX SCREEN ===== */
+    #intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #2a1225 0%, #1c0d16 70%);
+      transition: opacity 1s ease, visibility 1s ease;
+      cursor: pointer;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gift-box-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .gift-box {
+      width: 160px;
+      height: 160px;
+      position: relative;
+      animation: giftFloat 3s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.08);
+    }
+
+    @keyframes giftFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .gift-box:hover {
+      animation: giftFloat 3s ease-in-out infinite, none;
+    }
+
+    .gift-box-body {
+      width: 160px;
+      height: 110px;
+      background: linear-gradient(135deg, #e74c7a, #990e6f);
+      border-radius: 12px;
+      position: absolute;
+      bottom: 0;
+      box-shadow: 0 15px 40px rgba(245, 7, 193, 0.4), inset 0 -5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .gift-box-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffd700, #f0c040);
+      border-radius: 2px;
+    }
+
+    .gift-box-body::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 30px;
+      background: linear-gradient(90deg, #ffd700, #f0c040);
+      border-radius: 2px;
+    }
+
+    .gift-box-lid {
+      width: 175px;
+      height: 40px;
+      background: linear-gradient(135deg, #ec407a, #d81b60);
+      border-radius: 10px 10px 4px 4px;
+      position: absolute;
+      top: 5px;
+      left: -7.5px;
+      box-shadow: 0 5px 20px rgba(199, 21, 80, 0.3);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-box-lid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffd700, #f0c040);
+      border-radius: 2px;
+    }
+
+    .gift-box.opened .gift-box-lid {
+      transform: translateY(-40px) rotate(-30deg);
+      opacity: 0;
+    }
+
+    .ribbon-bow {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 40px;
+      z-index: 5;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+      transition: transform 0.6s ease;
+    }
+
+    .gift-box.opened .ribbon-bow {
+      transform: translateX(-50%) translateY(-50px) scale(1.5);
+      opacity: 0;
+    }
+
+    .gift-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255, 183, 197, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.8;
+      }
+    }
+
+    .intro-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 183, 197, 0.8);
+      letter-spacing: 2px;
+      animation: textPulse 2s ease-in-out infinite;
+      text-align: center;
+    }
+
+    @keyframes textPulse {
+
+      0%,
+      100% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    #main-content {
+      opacity: 0;
+      transition: opacity 1.2s ease 0.5s;
+      position: relative;
+      z-index: 2;
+    }
+
+    #main-content.visible {
+      opacity: 1;
+    }
+
+    /* ===== SECTION ANIMATIONS ===== */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 {
+      transition-delay: 0.1s;
+    }
+
+    .stagger-2 {
+      transition-delay: 0.2s;
+    }
+
+    .stagger-3 {
+      transition-delay: 0.3s;
+    }
+
+    .stagger-4 {
+      transition-delay: 0.4s;
+    }
+
+    .stagger-5 {
+      transition-delay: 0.5s;
+    }
+
+    .stagger-6 {
+      transition-delay: 0.6s;
+    }
+
+    .stagger-7 {
+      transition-delay: 0.7s;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 30%, rgba(60, 20, 45, 0.6) 0%, transparent 70%);
+    }
+
+    .hero-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      text-shadow: 0 0 60px rgba(255, 183, 197, 0.3);
+    }
+
+    .hero-heading .accent {
+      color: #ffb7c5;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      color: rgba(255, 230, 235, 0.7);
+      max-width: 600px;
+      line-height: 1.8;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .scroll-indicator {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: floatUp 2.5s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .scroll-indicator .flower-icon {
+      font-size: 2rem;
+      animation: pulseFlower 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseFlower {
+
+      0%,
+      100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+        filter: brightness(1.3);
+      }
+    }
+
+    @keyframes floatUp {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .scroll-indicator span {
+      font-size: 0.8rem;
+      color: rgba(255, 183, 197, 0.5);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ===== LETTER SECTION ===== */
+    .letter-section {
+      padding: 100px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255, 183, 197, 0.5);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 50px;
+      line-height: 1.3;
+    }
+
+    .letter-content {
+      max-width: 680px;
+      background: linear-gradient(135deg, rgba(60, 25, 45, 0.5) 0%, rgba(40, 15, 30, 0.4) 100%);
+      border: 1px solid rgba(255, 183, 197, 0.1);
+      border-radius: 24px;
+      padding: 50px 40px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-content::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(255, 183, 197, 0.06);
+      line-height: 1;
+    }
+
+    .letter-content p {
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      line-height: 2;
+      color: rgba(245, 230, 235, 0.85);
+      font-weight: 300;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .letter-content p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .letter-signoff {
+      margin-top: 40px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #ffb7c5;
+      text-align: right;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 183, 197, 0.4), transparent);
+      margin: 30px auto;
+    }
+
+    /* ===== CARDS SECTION ===== */
+    .cards-section {
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .cards-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .celebration-card {
+      background: linear-gradient(145deg, rgba(50, 20, 40, 0.7) 0%, rgba(35, 12, 28, 0.6) 100%);
+      border: 1px solid rgba(255, 183, 197, 0.08);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .celebration-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ffb7c5, transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .celebration-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(255, 183, 197, 0.1);
+      border-color: rgba(255, 183, 197, 0.2);
+    }
+
+    .celebration-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: rgba(245, 230, 235, 0.6);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ===== GARDEN SECTION ===== */
+    .garden-section {
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .garden-flowers {
+      display: flex;
+      justify-content: center;
+      gap: clamp(16px, 4vw, 36px);
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+
+    .garden-flower {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .garden-flower:hover {
+      transform: scale(1.25) translateY(-8px);
+    }
+
+    .garden-flower .flower-emoji {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(255, 183, 197, 0.3));
+      transition: filter 0.3s ease;
+    }
+
+    .garden-flower:hover .flower-emoji {
+      filter: drop-shadow(0 8px 20px rgba(255, 183, 197, 0.5));
+    }
+
+    .garden-tooltip {
+      position: absolute;
+      bottom: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: linear-gradient(135deg, rgba(60, 25, 45, 0.95), rgba(40, 15, 30, 0.95));
+      border: 1px solid rgba(255, 183, 197, 0.2);
+      border-radius: 14px;
+      padding: 14px 18px;
+      width: max-content;
+      max-width: 220px;
+      font-size: 0.85rem;
+      color: rgba(255, 230, 235, 0.9);
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .garden-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: rgba(50, 20, 38, 0.95);
+      border-right: 1px solid rgba(255, 183, 197, 0.2);
+      border-bottom: 1px solid rgba(255, 183, 197, 0.2);
+    }
+
+    .garden-flower:hover .garden-tooltip,
+    .garden-flower.active .garden-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .garden-note {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: rgba(255, 183, 197, 0.5);
+      letter-spacing: 1px;
+    }
+
+    /* ===== GALLERY SECTION ===== */
+    .gallery-section {
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      max-width: 900px;
+      margin: 50px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(145deg, rgba(60, 25, 45, 0.5), rgba(35, 12, 28, 0.7));
+      border: 1px solid rgba(255, 183, 197, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery-card.span-2 {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 50px rgba(255, 183, 197, 0.15);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(70%) brightness(0.8);
+      transition: filter 0.6s ease;
+    }
+
+    .gallery-card:hover img {
+      filter: grayscale(0%) brightness(1);
+    }
+
+    .gallery-card .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(28, 13, 22, 0.8) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 24px;
+      transition: background 0.4s ease;
+    }
+
+    .gallery-card:hover .gallery-overlay {
+      background: linear-gradient(180deg, rgba(255, 183, 197, 0.05) 0%, rgba(28, 13, 22, 0.6) 100%);
+    }
+
+    .gallery-card .overlay-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 700;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(145deg, rgba(60, 25, 45, 0.4), rgba(80, 30, 55, 0.3));
+    }
+
+    /* ===== LIGHTBOX MODAL ===== */
+    .lightbox-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 5, 8, 0.95);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      backdrop-filter: blur(20px);
+      cursor: pointer;
+    }
+
+    .lightbox-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-overlay img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      object-fit: contain;
+      box-shadow: 0 20px 80px rgba(255, 183, 197, 0.2);
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lightbox-overlay.active img {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 183, 197, 0.3);
+      border-radius: 50%;
+      background: rgba(28, 13, 22, 0.8);
+      color: #ffb7c5;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+      z-index: 201;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 183, 197, 0.15);
+      transform: scale(1.1);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 183, 197, 0.2);
+      border-radius: 50%;
+      background: rgba(28, 13, 22, 0.7);
+      color: #ffb7c5;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+      z-index: 201;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 183, 197, 0.15);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .lightbox-nav.prev {
+      left: 20px;
+    }
+
+    .lightbox-nav.next {
+      right: 20px;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      color: rgba(255, 183, 197, 0.6);
+      letter-spacing: 2px;
+    }
+
+    /* ===== FOOTER SECTION ===== */
+    .footer-section {
+      padding: 100px 24px 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .footer-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 183, 197, 0.6);
+      font-style: italic;
+      margin-bottom: 40px;
+    }
+
+    .footer-text {
+      max-width: 580px;
+      margin: 0 auto 60px;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: rgba(245, 230, 235, 0.6);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .footer-credit {
+      font-size: 0.85rem;
+      color: rgba(255, 183, 197, 0.35);
+      letter-spacing: 2px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 183, 197, 0.08);
+      display: inline-block;
+    }
+
+    .hearts-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .hearts-row span {
+      font-size: 1.5rem;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    .hearts-row span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .hearts-row span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .hearts-row span:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .hearts-row span:nth-child(5) {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes heartBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.3);
+      }
+    }
+
+    /* ===== MUSIC PLAYER ===== */
+    .music-player {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 50;
+      background: linear-gradient(145deg, rgba(35, 15, 28, 0.95), rgba(25, 10, 20, 0.98));
+      border: 1px solid rgba(255, 183, 197, 0.1);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      max-width: 320px;
+    }
+
+    .music-player.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .music-player .album-art {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3a1a2e, #2a1020);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .music-player .album-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .music-player.playing .album-art {
+      animation: albumSpin 8s linear infinite;
+    }
+
+    @keyframes albumSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .music-time {
+      font-size: 0.65rem;
+      color: rgba(255, 183, 197, 0.4);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    .music-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-artist {
+      font-size: 0.7rem;
+      color: rgba(255, 183, 197, 0.5);
+      margin-top: 2px;
+    }
+
+    .music-progress {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 183, 197, 0.1);
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .music-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffb7c5, #ff8fa3);
+      border-radius: 2px;
+      transition: width 0.3s linear;
+    }
+
+    .music-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 183, 197, 0.2);
+      border-radius: 50%;
+      background: transparent;
+      color: #ffb7c5;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 183, 197, 0.1);
+      border-color: rgba(255, 183, 197, 0.4);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .music-player {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+
+      .letter-content {
+        padding: 36px 24px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+      }
+
+      .gallery-grid {
+        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-card.span-2 {
+        grid-column: span 1;
+        aspect-ratio: 3/4;
+      }
+
+      .garden-flowers {
+        gap: 14px;
+      }
+    }
+
+    /* ===== SECTION DIVIDER ===== */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 183, 197, 0.12), transparent);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== PETALS & SPARKLES ===== -->
+  <div id="petals-container"></div>
+
+  <!-- ===== STEP 1: GIFT BOX INTRO ===== -->
+  <div id="intro-screen" onclick="openGift()">
+    <div class="gift-box-wrapper">
+      <div class="gift-glow"></div>
+      <div class="gift-box" id="gift-box">
+        <div class="ribbon-bow">🎀</div>
+        <div class="gift-box-lid"></div>
+        <div class="gift-box-body"></div>
+      </div>
+      <p class="intro-text">🎁 Tap to open your gift ✨</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div id="main-content">
+
+    <!-- STEP 2: HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <h1 class="hero-heading animate-on-scroll">
+        My Apology,<br /><span class="accent">My Everything</span>
+      </h1>
+      <p class="hero-sub animate-on-scroll stagger-1">
+        Sometimes the people we love the most are the ones we hurt without meaning to. Today, I want to say from the
+        deepest part of my heart: I'm sorry, and I hope I can make things right again.
+      </p>
+      <div class="scroll-indicator animate-on-scroll stagger-2"
+        onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+        <span class="flower-icon">🌸</span>
+        <span>Discover your Apology surprise</span>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- STEP 3: LETTER SECTION -->
+    <section class="letter-section" id="letter">
+      <span class="section-label animate-on-scroll">from the bottom of my heart</span>
+      <h2 class="section-heading animate-on-scroll stagger-1">
+        A Sincere Apology <br />From My Heart
+      </h2>
+      <div class="letter-content animate-on-scroll stagger-2">
+        <p>
+          I know I've made mistakes, and I know some of them have hurt you in ways I never wanted. For that, I am deeply
+          sorry.
+
+          You are someone incredibly precious to me, and realizing that I caused you pain is something I carry heavily
+          in my heart. If I could take back the moments that made you sad, disappointed, or hurt, I would do it without
+          hesitation.
+        </p>
+        <p>
+          The truth is, you deserve patience, understanding, and love every single day. There were times when I failed
+          to give you those things, and I regret that more than words can express. My apology is not just for what
+          happened, but for every moment I made you feel less valued than you truly are.
+        </p>
+        <p>
+          Thank you for every smile you've shared with me, every moment you've stayed by my side, and every chance
+          you've given me to learn and grow. You have brought so much happiness into my life, and the last thing I ever
+          wanted was to be the reason for your tears.
+
+          Today, I simply want you to know that I am truly sorry. I am willing to learn from my mistakes, become a
+          better person, and do my best to make things right. No matter what happens, I will always be grateful for you
+          and the beautiful moments we've shared together.
+        </p>
+        <div class="divider"></div>
+        <p class="letter-signoff">— Yours, always & forever 🌹</p>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- STEP 4: CELEBRATION CARDS -->
+    <section class="cards-section" id="celebrate">
+      <span class="section-label animate-on-scroll">what i celebrate about you</span>
+      <h2 class="section-heading animate-on-scroll stagger-1">
+        Every Little Thing That<br />Makes You, <em>You</em>
+      </h2>
+      <div class="cards-grid">
+        <div class="celebration-card animate-on-scroll stagger-1">
+          <span class="card-icon">✨</span>
+          <h3 class="card-title">Your Smile</h3>
+          <p class="card-desc">The way your smile lights up every room — it's the sunrise I look forward to every day.
+          </p>
+        </div>
+        <div class="celebration-card animate-on-scroll stagger-2">
+          <span class="card-icon">💫</span>
+          <h3 class="card-title">Your Soul</h3>
+          <p class="card-desc">A soul so radiant and genuine that it makes everyone around you feel like they matter.
+          </p>
+        </div>
+        <div class="celebration-card animate-on-scroll stagger-3">
+          <span class="card-icon">🌸</span>
+          <h3 class="card-title">Your Kindness</h3>
+          <p class="card-desc">The gentle way you care for others — it's the most beautiful thing about you.</p>
+        </div>
+        <div class="celebration-card animate-on-scroll stagger-4">
+          <span class="card-icon">💖</span>
+          <h3 class="card-title">Your Laughter</h3>
+          <p class="card-desc">That magical sound that turns my worst days into the best ones. Pure medicine for my
+            heart.</p>
+        </div>
+        <div class="celebration-card animate-on-scroll stagger-5">
+          <span class="card-icon">⚡</span>
+          <h3 class="card-title">Your Strength</h3>
+          <p class="card-desc">The quiet courage you carry within — you handle everything with such grace and power.</p>
+        </div>
+        <div class="celebration-card animate-on-scroll stagger-6">
+          <span class="card-icon">💝</span>
+          <h3 class="card-title">Simply You</h3>
+          <p class="card-desc">Just you being you is more than enough. It's everything. It's my whole world.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- STEP 5: YOUR GARDEN -->
+    <section class="garden-section" id="garden">
+      <span class="section-label animate-on-scroll">your garden</span>
+      <h2 class="section-heading animate-on-scroll stagger-1">
+        A Garden Blooming<br />Just For You Today
+      </h2>
+      <div class="garden-flowers animate-on-scroll stagger-2">
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">🌷</span>
+          <div class="garden-tooltip">May this year bring you endless joy and laughter that fills your heart to the brim
+            🥰</div>
+        </div>
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">🌹</span>
+          <div class="garden-tooltip">I wish you a love so deep and true that it takes your breath away — you deserve it
+            all 💕</div>
+        </div>
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">🌸</span>
+          <div class="garden-tooltip">May every dream you've ever whispered to the stars finally come true this year ✨
+          </div>
+        </div>
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">🌻</span>
+          <div class="garden-tooltip">I hope your days ahead are as warm and bright as the sunshine you bring to
+            everyone 🌞</div>
+        </div>
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">💐</span>
+          <div class="garden-tooltip">May you always be surrounded by people who love and cherish you the way you
+            deserve 💗</div>
+        </div>
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">🌺</span>
+          <div class="garden-tooltip">I wish you courage to chase every adventure and the wisdom to enjoy the journey 🦋
+          </div>
+        </div>
+        <div class="garden-flower" onclick="this.classList.toggle('active')">
+          <span class="flower-emoji">🪻</span>
+          <div class="garden-tooltip">My Apology, beautiful soul — the world is so much better because you're in it
+            🌍💖</div>
+        </div>
+      </div>
+      <p class="garden-note animate-on-scroll stagger-3">👇 Hover or tap each flower — a Apology wish is hiding inside
+        ✨</p>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- STEP 6: PHOTO GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <span class="section-label animate-on-scroll">captured in time</span>
+      <h2 class="section-heading animate-on-scroll stagger-1">
+        Your Beautiful Pictures
+      </h2>
+      <div class="gallery-grid">
+        <div class="gallery-card animate-on-scroll stagger-1" onclick="openLightbox(0)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.37.jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">you</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-2" onclick="openLightbox(1)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.38.jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">are</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-3" onclick="openLightbox(2)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.38 (1).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">so</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-4" onclick="openLightbox(3)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.38 (2).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">beautiful</span>
+          </div>
+        </div>
+        <div class="gallery-card span-2 animate-on-scroll stagger-5" onclick="openLightbox(4)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.38 (3).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">💖</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-1" onclick="openLightbox(5)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.39.jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">my</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-2" onclick="openLightbox(6)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.39 (1).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">heart</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-3" onclick="openLightbox(7)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.39 (2).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">and</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-4" onclick="openLightbox(8)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.40.jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">soul</span>
+          </div>
+        </div>
+        <div class="gallery-card animate-on-scroll stagger-5" onclick="openLightbox(9)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.40 (1).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">forever</span>
+          </div>
+        </div>
+        <div class="gallery-card span-2 animate-on-scroll stagger-6" onclick="openLightbox(10)">
+          <img src="Asset/WhatsApp Image 2026-06-12 at 22.13.40 (2).jpeg" alt="Precious moment" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="overlay-text">yours 🌹</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- STEP 7: FOOTER -->
+    <section class="footer-section" id="footer">
+      <div class="animate-on-scroll">
+        <h2 class="footer-heading">My Apology, My Love 👑</h2>
+        <p class="footer-sub">You Are Loved More Than You Know</p>
+      </div>
+      <div class="hearts-row animate-on-scroll stagger-1">
+        <span>💖</span>
+        <span>💗</span>
+        <span>💕</span>
+        <span>💗</span>
+        <span>💖</span>
+      </div>
+      <p class="footer-text animate-on-scroll stagger-2">
+        Thank you for existing. Thank you for being my reason to smile, my safe place,
+        and my greatest inspiration. Here's to another beautiful year of you being the
+        most incredible person I know. I love you more than words could ever say — today,
+        tomorrow, and forever.
+      </p>
+      <span class="footer-credit animate-on-scroll stagger-3">Made with endless love, just for you 💖</span>
+    </section>
+
+  </div>
+
+  <!-- ===== LIGHTBOX MODAL ===== -->
+  <div class="lightbox-overlay" id="lightbox-overlay" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
+    <button class="lightbox-nav prev" onclick="navigateLightbox(event, -1)" aria-label="Previous">❮</button>
+    <img id="lightbox-img" src="" alt="Full size photo" />
+    <button class="lightbox-nav next" onclick="navigateLightbox(event, 1)" aria-label="Next">❯</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <!-- ===== MUSIC PLAYER ===== -->
+  <audio id="audio-player" preload="auto">
+    <source src="Asset/The Lantis - Bunga Maaf (Visualizer).mp3" type="audio/mpeg" />
+  </audio>
+  <div class="music-player" id="music-player">
+    <div class="album-art">🌹</div>
+    <div class="music-info">
+      <div class="music-title">Bunga Maaf</div>
+      <div class="music-artist">The Lantis</div>
+      <div class="music-progress" id="music-progress-track" onclick="seekMusic(event)">
+        <div class="music-progress-bar" id="music-progress-bar"></div>
+      </div>
+      <div class="music-time">
+        <span id="music-current-time">0:00</span>
+        <span id="music-duration">0:00</span>
+      </div>
+    </div>
+    <button class="music-btn" id="music-toggle" onclick="toggleMusic()" aria-label="Play or Pause Music">
+      ▶
+    </button>
+  </div>
+
+  <script>
+    // ===== PETAL & SPARKLE GENERATOR =====
+    function createPetals() {
+      const container = document.getElementById('petals-container');
+      const petalEmojis = ['🌸', '🏵️', '✿', '❀', '💮'];
+
+      function spawnPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.innerText = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.fontSize = (Math.random() * 16 + 12) + 'px';
+        petal.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        petal.style.animationDelay = '0s';
+        container.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 18000);
+      }
+
+      function spawnSparkle() {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        sparkle.style.width = (Math.random() * 3 + 2) + 'px';
+        sparkle.style.height = sparkle.style.width;
+        container.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 12000);
+      }
+
+      // Initial batch
+      for (let i = 0; i < 8; i++) {
+        setTimeout(spawnPetal, Math.random() * 3000);
+      }
+      for (let i = 0; i < 5; i++) {
+        setTimeout(spawnSparkle, Math.random() * 2000);
+      }
+
+      // Continuous spawning
+      setInterval(spawnPetal, 1200);
+      setInterval(spawnSparkle, 1800);
+    }
+
+    createPetals();
+
+    // ===== CONFETTI BURST =====
+    function burstConfetti() {
+      const colors = ['#ffb7c5', '#ff8fa3', '#ffd700', '#fff', '#e74c7a', '#ff6b9d', '#ffc0cb'];
+      const shapes = ['🌸', '✨', '💖', '🌹', '💐', '🎀'];
+
+      for (let i = 0; i < 50; i++) {
+        const piece = document.createElement('div');
+        const isEmoji = Math.random() > 0.5;
+
+        if (isEmoji) {
+          piece.innerText = shapes[Math.floor(Math.random() * shapes.length)];
+          piece.style.fontSize = (Math.random() * 16 + 12) + 'px';
+          piece.style.background = 'transparent';
+        } else {
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.width = (Math.random() * 10 + 5) + 'px';
+          piece.style.height = (Math.random() * 10 + 5) + 'px';
+          if (Math.random() > 0.5) piece.style.borderRadius = '0';
+        }
+
+        piece.classList.add('confetti-piece');
+
+        const angle = (Math.random() * 360) * (Math.PI / 180);
+        const distance = Math.random() * 400 + 150;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance - 200;
+
+        piece.style.setProperty('--confetti-x', x + 'px');
+        piece.style.setProperty('--confetti-y', y + 'px');
+        piece.style.left = '50%';
+        piece.style.top = '50%';
+        piece.style.animationDelay = (Math.random() * 0.3) + 's';
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2500);
+      }
+    }
+
+    // ===== GIFT BOX OPEN =====
+    let giftOpened = false;
+
+    function openGift() {
+      if (giftOpened) return;
+      giftOpened = true;
+
+      const giftBox = document.getElementById('gift-box');
+      giftBox.classList.add('opened');
+
+      burstConfetti();
+
+      setTimeout(() => {
+        document.getElementById('intro-screen').classList.add('hidden');
+        document.getElementById('main-content').classList.add('visible');
+        document.getElementById('music-player').classList.add('visible');
+        document.body.style.overflow = 'auto';
+      }, 800);
+    }
+
+    // Prevent scrolling before gift is opened
+    document.body.style.overflow = 'hidden';
+
+    // ===== SCROLL-TRIGGERED ANIMATIONS =====
+    function handleScrollAnimations() {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      const windowHeight = window.innerHeight;
+
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const triggerPoint = windowHeight * 0.85;
+
+        if (rect.top < triggerPoint) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleScrollAnimations, { passive: true });
+    window.addEventListener('load', handleScrollAnimations);
+
+    // ===== LIGHTBOX =====
+    const galleryImages = [
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.37.jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.38.jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.38 (1).jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.38 (2).jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.38 (3).jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.39.jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.39 (1).jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.39 (2).jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.40.jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.40 (1).jpeg',
+      'Asset/WhatsApp Image 2026-06-12 at 22.13.40 (2).jpeg'
+    ];
+    let currentLightboxIndex = 0;
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      const overlay = document.getElementById('lightbox-overlay');
+      const img = document.getElementById('lightbox-img');
+      img.src = galleryImages[index];
+      document.getElementById('lightbox-counter').textContent = (index + 1) + ' / ' + galleryImages.length;
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e.target.classList.contains('lightbox-nav') || e.target.classList.contains('lightbox-close')) {
+        if (e.target.classList.contains('lightbox-close')) {
+          document.getElementById('lightbox-overlay').classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+        return;
+      }
+      if (e.target === document.getElementById('lightbox-img')) return;
+      document.getElementById('lightbox-overlay').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function navigateLightbox(e, direction) {
+      e.stopPropagation();
+      currentLightboxIndex += direction;
+      if (currentLightboxIndex < 0) currentLightboxIndex = galleryImages.length - 1;
+      if (currentLightboxIndex >= galleryImages.length) currentLightboxIndex = 0;
+      const img = document.getElementById('lightbox-img');
+      img.src = galleryImages[currentLightboxIndex];
+      document.getElementById('lightbox-counter').textContent = (currentLightboxIndex + 1) + ' / ' + galleryImages.length;
+    }
+
+    // Keyboard navigation for lightbox
+    document.addEventListener('keydown', (e) => {
+      const overlay = document.getElementById('lightbox-overlay');
+      if (!overlay.classList.contains('active')) return;
+      if (e.key === 'Escape') { overlay.classList.remove('active'); document.body.style.overflow = 'auto'; }
+      if (e.key === 'ArrowLeft') navigateLightbox(e, -1);
+      if (e.key === 'ArrowRight') navigateLightbox(e, 1);
+    });
+
+    // ===== MUSIC PLAYER (REAL AUDIO) =====
+    const audio = document.getElementById('audio-player');
+    let isPlaying = false;
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-toggle');
+      const player = document.getElementById('music-player');
+
+      if (isPlaying) {
+        audio.pause();
+        btn.innerText = '▶';
+        player.classList.remove('playing');
+      } else {
+        audio.play();
+        btn.innerText = '⏸';
+        player.classList.add('playing');
+      }
+      isPlaying = !isPlaying;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      document.getElementById('music-progress-bar').style.width = progress + '%';
+      document.getElementById('music-current-time').textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      document.getElementById('music-duration').textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => {
+      const btn = document.getElementById('music-toggle');
+      const player = document.getElementById('music-player');
+      btn.innerText = '▶';
+      player.classList.remove('playing');
+      isPlaying = false;
+      document.getElementById('music-progress-bar').style.width = '0%';
+      document.getElementById('music-current-time').textContent = '0:00';
+    });
+
+    function seekMusic(e) {
+      const track = document.getElementById('music-progress-track');
+      const rect = track.getBoundingClientRect();
+      const percent = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = percent * audio.duration;
+    }
+  </script>
+
+</body>
+
+</html>
